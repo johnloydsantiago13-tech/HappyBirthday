@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Happy Birthday Mom 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #f5c842;
+    --rose: #f07c8c;
+    --cream: #fff8f0;
+    --deep: #2a1a2e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* particles */
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: clamp(36px,8vw,70px) 20px 16px;
+  }
+  .hero .tag {
+    font-weight: 300;
+    letter-spacing: 5px;
+    font-size: clamp(10px,2.5vw,13px);
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 10vw, 5.5rem);
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 60%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .hero .subtitle {
+    font-size: clamp(.8rem, 3vw, 1rem);
+    color: rgba(255,255,255,.5);
+    letter-spacing: 2px;
+    font-style: italic;
+  }
+
+  /* ── Scene ── */
+  .scene-wrap {
+    position: relative; z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* height scales: phone ~360px, tablet+ bigger */
+    height: clamp(340px, 55vw, 480px);
+    margin: clamp(16px,4vw,36px) 0 8px;
+    /* perspective also scales so 3D looks right at any size */
+    perspective: clamp(500px, 120vw, 1200px);
+  }
+
+  .carousel {
+    position: relative;
+    /* width/height set by JS based on card size */
+    transform-style: preserve-3d;
+  }
+
+  .card {
+    position: absolute;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    /* width/height set by JS */
+    transition: box-shadow 0.35s, border-color 0.35s;
+    backface-visibility: hidden;
+    border: 2px solid rgba(245,200,66,.18);
+    /* touch tap zoom */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* zoom on hover (desktop) and tap/active (mobile) */
+  .card:hover, .card.tapped {
+    box-shadow: 0 24px 60px rgba(0,0,0,.7), 0 0 36px rgba(245,200,66,.4);
+    border-color: var(--gold);
+    z-index: 100;
+  }
+
+  .card img {
+    width: 100%; height: 62%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+    pointer-events: none;
+  }
+  .card:hover img, .card.tapped img { transform: scale(1.08); }
+
+  .card-body {
+    background: linear-gradient(160deg, rgba(42,26,46,.97), rgba(25,8,35,1));
+    height: 38%;
+    padding: clamp(8px,2vw,14px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(.78rem, 2.2vw, .98rem);
+    color: var(--gold);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-body p {
+    font-size: clamp(.65rem, 1.8vw, .75rem);
+    color: rgba(255,255,255,.65);
+    line-height: 1.4;
+    font-weight: 300;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* hint */
+  .hint {
+    position: relative; z-index: 1;
+    text-align: center;
+    color: rgba(255,255,255,.35);
+    font-size: clamp(.65rem,.5rem + 1vw,.78rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:.7} }
+
+  /* message */
+  .message-section {
+    position: relative; z-index: 1;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 0 clamp(16px,5vw,28px) clamp(50px,10vw,80px);
+    text-align: center;
+  }
+  .divider {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+  }
+  .divider::before, .divider::after {
+    content:''; flex:1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .divider span { color: var(--gold); font-size: 1.2rem; }
+
+  .message-card {
+    background: linear-gradient(135deg, rgba(245,200,66,.08), rgba(240,124,140,.08));
+    border: 1px solid rgba(245,200,66,.2);
+    border-radius: 20px;
+    padding: clamp(22px,5vw,38px) clamp(18px,5vw,34px);
+  }
+  .message-card .emoji-row {
+    font-size: clamp(1.5rem,5vw,2rem);
+    margin-bottom: 16px;
+    letter-spacing: 8px;
+  }
+  .message-card p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(.9rem, 3vw, 1.1rem);
+    line-height: 1.9;
+    color: rgba(255,255,255,.85);
+  }
+  .message-card .sig {
+    margin-top: 20px;
+    font-family: 'Lato', sans-serif;
+    font-style: normal;
+    font-size: clamp(.7rem,2vw,.82rem);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+  }
+
+  /* ── Splash / tap-to-start ── */
+  #splash {
+    position: fixed; inset: 0; z-index: 999;
+    background: var(--deep);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: opacity .8s ease;
+  }
+  #splash.hide { opacity: 0; pointer-events: none; }
+
+  #splash .cake {
+    font-size: clamp(4rem, 18vw, 7rem);
+    animation: cakeBounce 1.4s ease-in-out infinite;
+  }
+  @keyframes cakeBounce {
+    0%,100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-14px) scale(1.08); }
+  }
+  #splash h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 5vw, 2.2rem);
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    padding: 0 20px;
+  }
+  #splash .tap-btn {
+    margin-top: 8px;
+    padding: 14px 36px;
+    border-radius: 50px;
+    border: 2px solid var(--gold);
+    background: rgba(245,200,66,.12);
+    color: var(--gold);
+    font-family: 'Lato', sans-serif;
+    font-size: clamp(.85rem, 3vw, 1rem);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: glow 1.8s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%,100% { box-shadow: 0 0 10px rgba(245,200,66,.3); }
+    50%      { box-shadow: 0 0 28px rgba(245,200,66,.75); }
+  }
+  #splash .note {
+    font-size: clamp(.65rem, 2vw, .75rem);
+    color: rgba(255,255,255,.3);
+    letter-spacing: 2px;
+  }
+
+  /* music toggle button */
+  #musicBtn {
+    position: fixed; bottom: 20px; right: 20px;
+    z-index: 50;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(245,200,66,.4);
+    background: rgba(42,26,46,.85);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .3s, box-shadow .3s;
+    backdrop-filter: blur(6px);
+  }
+  #musicBtn:hover { border-color: var(--gold); box-shadow: 0 0 16px rgba(245,200,66,.4); }
+
+  /* hearts */
+  .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .heart {
+    position: absolute; bottom: -40px;
+    animation: floatUp linear infinite; opacity: 0;
+  }
+  @keyframes floatUp {
+    0%  { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: .65; }
+    90% { opacity: .35; }
+    100%{ transform: translateY(-115vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Tap-to-start splash -->
+<div id="splash">
+  <div class="cake">🎂</div>
+  <h2>A surprise is waiting<br>for you, Mom 🌸</h2>
+  <div class="tap-btn">Tap to Open</div>
+  <p class="note">🎵 turn up the volume</p>
+</div>
+
+<!-- Music toggle -->
+<button id="musicBtn" title="Toggle music">🎵</button>
+
+<canvas id="particles"></canvas>
+<div class="hearts" id="hearts"></div>
+
+<div class="hero">
+  <p class="tag">May 23 · A special day</p>
+  <h1>Happy Birthday,<br>Mom 🌸</h1>
+  <p class="subtitle">With all the love in the world</p>
+</div>
+
+<div class="scene-wrap" id="sceneWrap">
+  <div class="carousel" id="carousel"></div>
+</div>
+
+<p class="hint" id="hint">✦ swipe to spin · tap to zoom ✦</p>
+
+<div class="message-section">
+  <div class="divider"><span>✦</span></div>
+  <div class="message-card">
+    <div class="emoji-row">🌺 🎂 💐</div>
+    <p>
+      Every beautiful thing in my life traces back to you —
+      your laughter, your strength, your endless love.
+      Today we celebrate the most wonderful mom.
+      May this birthday bring you all the joy you've given us,
+      and may every single wish you make come true. 🌟
+    </p>
+    <p class="sig">— Your Son John Lloyd, with love always 💛</p> 
+  </div>
+</div>
+
+<script>
+const cards = [
+  { img:"photo1.jpg", title:"Jolibee",   desc:"Picture of Jolibee of you mom." },
+  { img:"photo2.jpg", title:"Bonding",       desc:"Spending quality time together." },
+  { img:"photo3.jpg", title:"Sweet Moments",         desc:"Sleeping together with my mom." },
+  { img:"photo4.jpg", title:"Always your little kid",      desc:"Even if I'm an adult, I'm still your little kid joyful." },
+  { img:"photo5.jpg", title:"My Family",    desc:"No matter where we live, I'll always love you, Mom and little sister." },
+  { img:"photo6.jpg", title:"Pure Happiness",        desc:"Wishing her endless happiness on her special day." },
+];
+
+const N = cards.length;
+const carousel = document.getElementById('carousel');
+
+// ── Responsive card size ──
+function getCardSize() {
+  const vw = window.innerWidth;
+  if (vw < 400)       return { w: 140, h: 200 };
+  else if (vw < 540)  return { w: 160, h: 225 };
+  else if (vw < 768)  return { w: 185, h: 260 };
+  else                return { w: 215, h: 295 };
+}
+
+let cardW, cardH, radius;
+let cardEls = [];
+
+function buildCarousel() {
+  const sz = getCardSize();
+  cardW = sz.w; cardH = sz.h;
+  radius = Math.round((cardW / 2) / Math.tan(Math.PI / N)) + Math.round(cardW * 0.38);
+
+  carousel.style.width  = cardW + 'px';
+  carousel.style.height = cardH + 'px';
+  carousel.innerHTML = '';
+  cardEls = [];
+
+  cards.forEach((c, i) => {
+    const angle = (360 / N) * i;
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.style.width  = cardW + 'px';
+    el.style.height = cardH + 'px';
+    const bt = `rotateY(${angle}deg) translateZ(${radius}px)`;
+    el.dataset.base = bt;
+    el.style.transform = bt;
+    el.innerHTML = `
+      <img src="${c.img}" alt="${c.title}" loading="lazy"/>
+      <div class="card-body"><h3>${c.title}</h3><p>${c.desc}</p></div>`;
+
+    // tap to zoom on mobile
+    el.addEventListener('touchstart', () => {
+      cardEls.forEach(x => x.classList.remove('tapped'));
+      el.classList.add('tapped');
+    }, {passive:true});
+
+    cardEls.push(el);
+    carousel.appendChild(el);
+  });
+}
+
+buildCarousel();
+
+// update hint text based on device
+if ('ontouchstart' in window) {
+  document.getElementById('hint').textContent = '✦ swipe to spin · tap to zoom ✦';
+} else {
+  document.getElementById('hint').textContent = '✦ scroll to spin · hover to zoom ✦';
+}
+
+// ── Rotation ──
+let rotY = 0, targetRotY = 0;
+function lerp(a,b,t){ return a+(b-a)*t; }
+(function tick(){
+  rotY = lerp(rotY, targetRotY, 0.07);
+  carousel.style.transform = `rotateY(${rotY}deg)`;
+  requestAnimationFrame(tick);
+})();
+
+// Mouse drag
+let dragging=false, lastX=0;
+document.addEventListener('mousedown', e=>{ dragging=true; lastX=e.clientX; });
+document.addEventListener('mouseup',   ()=>{ dragging=false; });
+document.addEventListener('mousemove', e=>{
+  if(!dragging) return;
+  targetRotY += (e.clientX - lastX) * 0.45;
+  lastX = e.clientX;
+});
+
+// Scroll (desktop)
+window.addEventListener('wheel', e=>{ targetRotY += e.deltaY*0.2; }, {passive:true});
+
+// Touch swipe
+let lastTX=0, lastTY=0, isSwiping=false;
+document.addEventListener('touchstart', e=>{
+  lastTX = e.touches[0].clientX;
+  lastTY = e.touches[0].clientY;
+  isSwiping = false;
+},{passive:true});
+document.addEventListener('touchmove', e=>{
+  const dx = e.touches[0].clientX - lastTX;
+  const dy = e.touches[0].clientY - lastTY;
+  // only spin if horizontal swipe is dominant
+  if(!isSwiping && Math.abs(dx) > Math.abs(dy) + 5) isSwiping = true;
+  if(isSwiping){
+    targetRotY -= dx * 0.55;
+    lastTX = e.touches[0].clientX;
+  }
+},{passive:true});
+
+// Auto-rotate when idle
+let idleTimer;
+function resetIdle(){
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(function spin(){
+    targetRotY += 0.22;
+    idleTimer = setTimeout(spin, 16);
+  }, 3500);
+}
+['wheel','mousemove','touchmove','mousedown'].forEach(e=>window.addEventListener(e,resetIdle,{passive:true}));
+resetIdle();
+
+// Rebuild on resize
+let resizeTO;
+window.addEventListener('resize', ()=>{
+  clearTimeout(resizeTO);
+  resizeTO = setTimeout(buildCarousel, 200);
+});
+
+// ── Particles ──
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resizeCanvas(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+const pts = Array.from({length:70}, ()=>({
+  x: Math.random()*2000, y: Math.random()*2000,
+  r: Math.random()*2+.4,
+  vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3,
+  col: Math.random()>.5?'#f5c842':'#f07c8c'
+}));
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    ctx.beginPath();
+    ctx.arc(p.x%W,p.y%H,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.col; ctx.globalAlpha=.5; ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(draw);
+})();
+
+// ── Floating hearts ──
+const hc=document.getElementById('hearts');
+const emojis=['❤️','🌸','💛','🌺','💕','✨','🎂','💖'];
+function spawnHeart(){
+  const el=document.createElement('div');
+  el.className='heart';
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=Math.random()*100+'vw';
+  const dur=7+Math.random()*8;
+  el.style.animationDuration=dur+'s';
+  el.style.animationDelay=Math.random()*2+'s';
+  el.style.fontSize=(1+Math.random()*1.1)+'rem';
+  hc.appendChild(el);
+  setTimeout(()=>el.remove(),(dur+3)*1000);
+}
+setInterval(spawnHeart, 900);
+
+// ── Audio: Happy Birthday melody via Web Audio API ──
+let audioCtx, musicPlaying = false, scheduledNodes = [];
+
+// Happy Birthday notes: frequency, beat-duration (in quarter-note units)
+const HBD = [
+  // "Hap-py birth-day to you"
+  [392,0.75],[392,0.25],[440,1],[392,1],[523,1],[494,2],
+  // "Hap-py birth-day to you"
+  [392,0.75],[392,0.25],[440,1],[392,1],[587,1],[523,2],
+  // "Hap-py birth-day dear Mom"
+  [392,0.75],[392,0.25],[784,1],[659,1],[523,1],[494,1],[440,2],
+  // "Hap-py birth-day to you"
+  [698,0.75],[698,0.25],[659,1],[523,1],[587,1],[523,2]
+];
+
+function playMelody() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  // stop any previous
+  scheduledNodes.forEach(n => { try { n.stop(); } catch(e){} });
+  scheduledNodes = [];
+
+  const bpm = 80;
+  const beat = 60 / bpm;
+  let t = audioCtx.currentTime + 0.1;
+
+  // master gain (gentle volume)
+  const master = audioCtx.createGain();
+  master.gain.setValueAtTime(0.18, audioCtx.currentTime);
+  master.connect(audioCtx.destination);
+
+  // reverb convolver (simple impulse)
+  const convolver = audioCtx.createConvolver();
+  const irLen = audioCtx.sampleRate * 1.5;
+  const irBuf = audioCtx.createBuffer(2, irLen, audioCtx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = irBuf.getChannelData(ch);
+    for (let i = 0; i < irLen; i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/irLen, 2.5);
+  }
+  convolver.buffer = irBuf;
+  const revGain = audioCtx.createGain();
+  revGain.gain.value = 0.35;
+  convolver.connect(revGain);
+  revGain.connect(master);
+
+  function playNote(freq, dur, startT) {
+    // bell-like: sine + triangle blend
+    [
+      {type:'sine',   gain:0.7},
+      {type:'triangle', gain:0.25}
+    ].forEach(({type, gain: g}) => {
+      const osc = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      env.gain.setValueAtTime(0, startT);
+      env.gain.linearRampToValueAtTime(g, startT + 0.02);
+      env.gain.exponentialRampToValueAtTime(0.001, startT + dur * 0.92);
+      osc.connect(env);
+      env.connect(master);
+      env.connect(convolver);
+      osc.start(startT);
+      osc.stop(startT + dur);
+      scheduledNodes.push(osc);
+    });
+  }
+
+  // play melody, then loop
+  let totalDur = 0;
+  HBD.forEach(([freq, beats]) => {
+    const dur = beats * beat;
+    playNote(freq, dur * 0.88, t);
+    t += dur;
+    totalDur += dur;
+  });
+
+  // schedule loop
+  const loopTO = setTimeout(() => {
+    if (musicPlaying) playMelody();
+  }, (totalDur + 0.6) * 1000);
+  scheduledNodes.push({ stop: () => clearTimeout(loopTO) });
+}
+
+function stopMelody() {
+  scheduledNodes.forEach(n => { try { n.stop(); } catch(e){} });
+  scheduledNodes = [];
+}
+
+// ── Splash tap handler ──
+const splash = document.getElementById('splash');
+const musicBtn = document.getElementById('musicBtn');
+
+splash.addEventListener('click', () => {
+  splash.classList.add('hide');
+  setTimeout(() => splash.style.display = 'none', 900);
+  musicPlaying = true;
+  playMelody();
+  musicBtn.textContent = '🎵';
+});
+
+// ── Music toggle button ──
+musicBtn.addEventListener('click', () => {
+  if (musicPlaying) {
+    stopMelody();
+    musicPlaying = false;
+    musicBtn.textContent = '🔇';
+  } else {
+    musicPlaying = true;
+    playMelody();
+    musicBtn.textContent = '🎵';
+  }
+});
+</script>
+</body>
+</html>
